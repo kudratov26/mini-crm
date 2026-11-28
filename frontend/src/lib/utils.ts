@@ -26,13 +26,33 @@ export function formatDateTime(value?: string | null): string {
   }).format(date);
 }
 
+const UZ_WEEKDAYS = [
+  "yakshanba",
+  "dushanba",
+  "seshanba",
+  "chorshanba",
+  "payshanba",
+  "juma",
+  "shanba",
+];
+
+const UZ_MONTHS = [
+  "yanvar",
+  "fevral",
+  "mart",
+  "aprel",
+  "may",
+  "iyun",
+  "iyul",
+  "avgust",
+  "sentabr",
+  "oktabr",
+  "noyabr",
+  "dekabr",
+];
+
 export function formatLongDate(date = new Date()): string {
-  return new Intl.DateTimeFormat("uz-UZ", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(date);
+  return `${date.getDate()}-${UZ_MONTHS[date.getMonth()]}, ${date.getFullYear()}, ${UZ_WEEKDAYS[date.getDay()]}`;
 }
 
 export function initialsOf(first?: string, last?: string): string {
