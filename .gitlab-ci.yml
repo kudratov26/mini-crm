@@ -26,7 +26,7 @@ backend-tests:
 
 frontend-checks:
   stage: test
-  image: node:22-alpine
+  image: node:20-alpine
   before_script:
     - cd frontend
     - npm ci --no-audit --no-fund
