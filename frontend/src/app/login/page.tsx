@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, LockKeyhole, Mail } from "lucide-react";
+import { ArrowRight, ChevronDown, LockKeyhole, Mail } from "lucide-react";
 
 import { useAuth } from "@/lib/auth";
 import { useToast } from "@/lib/toast";
@@ -125,8 +125,9 @@ export default function LoginPage() {
       </form>
 
       <details className="group mt-8 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-        <summary className="cursor-pointer list-none text-xs font-semibold uppercase tracking-wider text-slate-500 [&::-webkit-details-marker]:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500 [&::-webkit-details-marker]:hidden">
           Demo hisoblar
+          <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
         </summary>
         <div className="mt-3 space-y-1.5">
           {DEMO_ACCOUNTS.map((account) => (

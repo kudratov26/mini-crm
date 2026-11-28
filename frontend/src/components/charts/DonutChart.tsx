@@ -21,7 +21,12 @@ export function DonutChart({
   let offset = 0;
 
   return (
-    <div className={cn("flex flex-col items-center gap-6 sm:flex-row", className)}>
+    <div
+      className={cn(
+        "flex flex-wrap items-center justify-center gap-6",
+        className,
+      )}
+    >
       <div className="relative h-40 w-40 shrink-0">
         <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90" aria-hidden="true">
           <circle cx="64" cy="64" r={radius} fill="none" stroke="#f1f5f9" strokeWidth="14" />
@@ -55,7 +60,7 @@ export function DonutChart({
           </span>
         </div>
       </div>
-      <div className="w-full space-y-2.5">
+      <div className="min-w-[180px] flex-1 space-y-2.5">
         {data.map((item) => {
           const percent = total > 0 ? Math.round((item.value / total) * 100) : 0;
           return (
@@ -64,9 +69,13 @@ export function DonutChart({
                 className="h-2.5 w-2.5 shrink-0 rounded-full"
                 style={{ backgroundColor: item.color }}
               />
-              <span className="flex-1 text-sm text-slate-600">{item.label}</span>
+              <span className="min-w-0 flex-1 text-sm text-slate-600">
+                {item.label}
+              </span>
               <span className="text-sm font-semibold text-slate-900">{item.value}</span>
-              <span className="w-10 text-right text-xs text-slate-400">{percent}%</span>
+              <span className="w-10 shrink-0 text-right text-xs text-slate-400">
+                {percent}%
+              </span>
             </div>
           );
         })}

@@ -37,7 +37,7 @@ export function TaskTable({
 }) {
   return (
     <>
-      <div className="hidden overflow-x-auto lg:block">
+      <div className="hidden overflow-x-auto xl:block">
         <table className="w-full min-w-[900px]">
           <thead className="bg-slate-50/80">
             <tr>
@@ -46,7 +46,7 @@ export function TaskTable({
               <th className="table-th">Muhimlik</th>
               <th className="table-th">Holat</th>
               <th className="table-th">Muddat</th>
-              <th className="table-th">Izohlar</th>
+              <th className="table-th hidden min-[1440px]:table-cell">Izohlar</th>
               <th className="table-th text-right">Amallar</th>
             </tr>
           </thead>
@@ -63,10 +63,10 @@ export function TaskTable({
                       className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${PRIORITY_META[task.priority].dot}`}
                     />
                     <div className="min-w-0">
-                      <p className="max-w-[320px] truncate font-medium text-slate-900">
+                      <p className="max-w-[260px] truncate font-medium text-slate-900">
                         {task.title}
                       </p>
-                      <p className="mt-0.5 max-w-[320px] truncate text-xs text-slate-500">
+                      <p className="mt-0.5 max-w-[260px] truncate text-xs text-slate-500">
                         {task.client_name}
                         {task.client_company ? ` · ${task.client_company}` : ""}
                       </p>
@@ -76,7 +76,7 @@ export function TaskTable({
                 <td className="table-td">
                   <div className="flex items-center gap-2">
                     <Avatar name={task.assigned_to_name} size="xs" />
-                    <span className="max-w-[130px] truncate text-xs">
+                    <span className="max-w-[110px] truncate text-xs">
                       {task.assigned_to_name || "Biriktirilmagan"}
                     </span>
                   </div>
@@ -99,7 +99,7 @@ export function TaskTable({
                   </span>
                   {task.is_overdue && <OverdueBadge className="ml-2" />}
                 </td>
-                <td className="table-td">
+                <td className="table-td hidden min-[1440px]:table-cell">
                   <span className="inline-flex items-center gap-1 text-xs text-slate-500">
                     <MessageSquare className="h-3.5 w-3.5" />
                     {task.comments_count}
@@ -155,7 +155,7 @@ export function TaskTable({
         </table>
       </div>
 
-      <div className="divide-y divide-slate-100 lg:hidden">
+      <div className="divide-y divide-slate-100 xl:hidden">
         {tasks.map((task) => (
           <div
             key={task.id}
