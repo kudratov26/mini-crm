@@ -1,0 +1,35 @@
+stages:
+  - test
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+
+cache:
+  key:
+    files:
+      - backend/requirements.txt
+      - frontend/package-lock.json
+  paths:
+    - .cache/pip
+    - .npm
+
+backend-tests:
+  stage: test
+  image: python:3.12-slim
+  before_script:
+    - pip install --upgrade pip
+    - pip install -r backend/requirements.txt
+  script:
+    - cd backend
+    - python manage.py test apps --verbosity 2
+
+frontend-checks:
+  stage: test
+  image: node:22-alpine
+  before_script:
+    - cd frontend
+    - npm ci --no-audit --no-fund
+  script:
+    - npm run typecheck
+    - npm run build
