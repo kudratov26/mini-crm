@@ -9,7 +9,7 @@ import {
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { ChevronDown, Eye, EyeOff } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -129,15 +129,18 @@ export const SelectInput = forwardRef<HTMLSelectElement, SelectInputProps>(
         requiredMark={requiredMark}
         wrapperClassName={wrapperClassName}
       >
-        <select
-          ref={ref}
-          id={inputId}
-          className={cn("input appearance-none pr-9", error && "input-error", className)}
-          aria-invalid={Boolean(error)}
-          {...props}
-        >
-          {children}
-        </select>
+        <div className="relative">
+          <select
+            ref={ref}
+            id={inputId}
+            className={cn("input appearance-none pr-9", error && "input-error", className)}
+            aria-invalid={Boolean(error)}
+            {...props}
+          >
+            {children}
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        </div>
       </FieldFrame>
     );
   },
