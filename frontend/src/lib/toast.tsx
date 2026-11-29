@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -42,8 +43,14 @@ const TOAST_ICONS: Record<ToastType, ReactNode> = {
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const counter = useRef(0);
+  const timers = useRef(new Map<number, number>());
 
   const remove = useCallback((id: number) => {
+    const timer = timers.current.get(id);
+    if (timer !== undefined) {
+      window.clearTimeout(timer);
+      timers.current.delete(id);
+    }
     setToasts((current) => current.filter((toast) => toast.id !== id));
   }, []);
 
@@ -52,10 +59,20 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       counter.current += 1;
       const id = counter.current;
       setToasts((current) => [...current, { id, message, type }]);
-      window.setTimeout(() => remove(id), 4500);
+      const timer = window.setTimeout(() => remove(id), 4500);
+      timers.current.set(id, timer);
     },
     [remove],
   );
+
+  // Clear all pending timeouts on unmount to avoid setState-after-unmount.
+  useEffect(() => {
+    const map = timers.current;
+    return () => {
+      for (const timer of map.values()) window.clearTimeout(timer);
+      map.clear();
+    };
+  }, []);
 
   const value = useMemo(() => ({ push }), [push]);
 

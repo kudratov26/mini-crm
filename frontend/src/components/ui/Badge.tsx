@@ -1,6 +1,4 @@
 import { AlertTriangle } from "lucide-react";
-import type { ReactNode } from "react";
-
 import {
   PRIORITY_META,
   ROLE_BADGES,
@@ -17,7 +15,7 @@ export function StatusBadge({
   status: TaskStatus;
   className?: string;
 }) {
-  const meta = STATUS_META[status];
+  const meta = STATUS_META[status] ?? STATUS_META.new;
   return (
     <span
       className={cn(
@@ -39,7 +37,7 @@ export function PriorityBadge({
   priority: TaskPriority;
   className?: string;
 }) {
-  const meta = PRIORITY_META[priority];
+  const meta = PRIORITY_META[priority] ?? PRIORITY_META.medium;
   return (
     <span
       className={cn(
@@ -59,11 +57,11 @@ export function RoleBadge({ role, className }: { role: Role; className?: string 
     <span
       className={cn(
         "inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset",
-        ROLE_BADGES[role],
+        (ROLE_BADGES[role] ?? "bg-slate-100 text-slate-700 ring-slate-200"),
         className,
       )}
     >
-      {ROLE_LABELS[role]}
+      {ROLE_LABELS[role] ?? role}
     </span>
   );
 }
@@ -78,25 +76,6 @@ export function OverdueBadge({ className }: { className?: string }) {
     >
       <AlertTriangle className="h-3 w-3" />
       Muddati o&apos;tgan
-    </span>
-  );
-}
-
-export function Pill({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600",
-        className,
-      )}
-    >
-      {children}
     </span>
   );
 }

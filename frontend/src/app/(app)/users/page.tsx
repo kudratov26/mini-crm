@@ -8,7 +8,6 @@ import {
   Phone,
   Plus,
   RefreshCw,
-  Search,
   ShieldCheck,
   UserCheck,
   UserPlus,
@@ -30,7 +29,7 @@ import { RoleBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { SelectInput } from "@/components/ui/Field";
+import { SearchInput, SelectInput } from "@/components/ui/Field";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Pagination } from "@/components/ui/Pagination";
 import { Skeleton } from "@/components/ui/Loader";
@@ -158,20 +157,16 @@ export default function UsersPage() {
 
       <div className="card overflow-hidden">
         <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-          <div className="relative w-full sm:max-w-xs">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              type="search"
-              value={search}
-              onChange={(event) => {
-                setSearch(event.target.value);
-                setPage(1);
-              }}
-              placeholder="Ism, email yoki telefon..."
-              className="input pl-10"
-              aria-label="Foydalanuvchilarni qidirish"
-            />
-          </div>
+          <SearchInput
+            wrapperClassName="w-full sm:max-w-xs"
+            value={search}
+            onChange={(event) => {
+              setSearch(event.target.value);
+              setPage(1);
+            }}
+            placeholder="Ism, email yoki telefon..."
+            aria-label="Foydalanuvchilarni qidirish"
+          />
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="grid grid-cols-2 gap-2">
               <SelectInput

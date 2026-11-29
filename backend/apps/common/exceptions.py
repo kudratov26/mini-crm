@@ -1,3 +1,5 @@
+from rest_framework import status
+from rest_framework.response import Response
 from rest_framework.views import exception_handler
 
 
@@ -10,7 +12,15 @@ def api_exception_handler(exc, context):
 
     response = exception_handler(exc, context)
     if response is None:
-        return response
+        # Non-DRF exception (500): return a normalized body instead of a
+        # raw technical error page, and never leak internals.
+        return Response(
+            {
+                "detail": "Serverda kutilmagan xatolik yuz berdi.",
+                "errors": {},
+            },
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        )
 
     data = response.data
     if isinstance(data, dict):

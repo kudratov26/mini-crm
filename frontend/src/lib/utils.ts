@@ -55,10 +55,6 @@ export function formatLongDate(date = new Date()): string {
   return `${date.getDate()}-${UZ_MONTHS[date.getMonth()]}, ${date.getFullYear()}, ${UZ_WEEKDAYS[date.getDay()]}`;
 }
 
-export function initialsOf(first?: string, last?: string): string {
-  return `${(first || "").slice(0, 1)}${(last || "").slice(0, 1)}`.toUpperCase() || "U";
-}
-
 export function initialsFromName(name?: string | null): string {
   if (!name) return "?";
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -91,13 +87,6 @@ export function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 }
 
-export function todayInputValue(): string {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
 
 export function greeting(): string {
   const hour = new Date().getHours();
