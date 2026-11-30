@@ -1,5 +1,7 @@
 from rest_framework.permissions import BasePermission
 
+from apps.tasks.services import visible_tasks
+
 
 class TaskPermission(BasePermission):
     def has_permission(self, request, view):
@@ -33,4 +35,7 @@ class IsCommentAuthor(BasePermission):
         return bool(request.user and request.user.is_authenticated)
 
     def has_object_permission(self, request, view, obj):
-        return obj.user_id == request.user.id
+        if obj.user_id != request.user.id:
+            return False
+        # A comment on a task the user can no longer see must not be editable.
+        return visible_tasks(request.user).filter(pk=obj.task_id).exists()

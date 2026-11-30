@@ -1,4 +1,5 @@
 from django.contrib.auth import authenticate
+from django.contrib.auth.models import update_last_login
 from rest_framework import status
 from rest_framework.exceptions import AuthenticationFailed, PermissionDenied, ValidationError
 from rest_framework.generics import RetrieveUpdateAPIView
@@ -61,8 +62,11 @@ class LoginView(APIView):
         email = serializer.validated_data["email"]
         password = serializer.validated_data["password"]
 
+        # Do not reveal account existence/state before verifying credentials.
         existing = User.objects.filter(email__iexact=email).first()
         if existing and not existing.is_active:
+            if not existing.check_password(password):
+                raise AuthenticationFailed("Email yoki parol noto'g'ri.")
             raise PermissionDenied(
                 "Hisobingiz faolsizlantirilgan. Administrator bilan bog'laning."
             )
@@ -74,6 +78,7 @@ class LoginView(APIView):
             raise PermissionDenied(
                 "Hisobingiz faolsizlantirilgan. Administrator bilan bog'laning."
             )
+        update_last_login(None, user)
         return Response(issue_tokens(user))
 
 

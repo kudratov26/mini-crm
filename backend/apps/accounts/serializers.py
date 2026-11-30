@@ -23,7 +23,14 @@ class UserSerializer(serializers.ModelSerializer):
             "created_at",
             "updated_at",
         )
-        read_only_fields = ("id", "created_at", "updated_at")
+        read_only_fields = (
+            "id",
+            "created_at",
+            "updated_at",
+            "email",
+            "role",
+            "is_active",
+        )
 
 
 class UserBriefSerializer(serializers.ModelSerializer):

@@ -9,7 +9,7 @@ import {
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from "react";
-import { ChevronDown, Eye, EyeOff } from "lucide-react";
+import { ChevronDown, Eye, EyeOff, Search } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -188,3 +188,23 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     );
   },
 );
+
+export const SearchInput = forwardRef<
+  HTMLInputElement,
+  Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "className"> & {
+    wrapperClassName?: string;
+    className?: string;
+  }
+>(({ wrapperClassName, className, ...props }, ref) => (
+  <div className={cn("relative w-full", wrapperClassName)}>
+    <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+    <input
+      ref={ref}
+      type="search"
+      {...props}
+      className={cn("input pl-10", className)}
+    />
+  </div>
+));
+
+SearchInput.displayName = "SearchInput";

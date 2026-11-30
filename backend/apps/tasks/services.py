@@ -5,7 +5,7 @@ from .models import Task
 
 def visible_tasks(user):
     """Role-based task visibility used by tasks and dashboard endpoints."""
-    qs = Task.objects.all()
+    qs = Task.objects.filter(client__is_deleted=False)
     if user.role == "admin":
         return qs
     if user.role == "manager":

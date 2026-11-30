@@ -20,11 +20,35 @@ const DEMO_ACCOUNTS = [
   { label: "Xodim", email: "shoxrux@webtexno.uz", password: "Employee123!" },
 ];
 
+// Safe local-path check to prevent open redirects. A backslash is treated as
+// `/` by WHATWG URL parsers, so `/\evil.com` would otherwise escape origin.
+function isSafeNext(raw: string | null | undefined): raw is string {
+  if (!raw || typeof raw !== "string") return false;
+  if (!raw.startsWith("/")) return false;
+  if (raw.startsWith("//") || raw.startsWith("/\\")) return false;
+  if (raw.includes("\\")) return false;
+  if (/%5c/i.test(raw)) return false;
+  if (
+    raw === "/login" ||
+    raw.startsWith("/login?") ||
+    raw.startsWith("/login#") ||
+    raw.startsWith("/login/")
+  ) {
+    return false;
+  }
+  try {
+    const origin =
+      typeof window !== "undefined" ? window.location.origin : "http://localhost";
+    return new URL(raw, origin).origin === origin;
+  } catch {
+    return false;
+  }
+}
+
 function readNextPath(): string {
   if (typeof window === "undefined") return "/dashboard";
   const raw = new URLSearchParams(window.location.search).get("next");
-  if (raw && raw.startsWith("/") && !raw.startsWith("//")) return raw;
-  return "/dashboard";
+  return isSafeNext(raw) ? raw : "/dashboard";
 }
 
 export default function LoginPage() {
